@@ -13,21 +13,21 @@ const REQUIRED_NOTES = [
 
 const RECIPE = [
   "Good Girl, Inspired: Kitchen Perfume (100 g, 16% Eau de Parfum)",
-  "Use perfume-grade fragrance oils (within 1-4% perfume limits; no essential, carrier, or food oils).",
-  "Tools: 0.1 g kitchen scale, 150 mL dark glass bottle, non-food cup, funnel, 7 droppers.",
+  "Use perfume-grade fragrance oils (each perfume limit >= its %; no essential, carrier, or food oils).",
+  "Tools: 0.1 g scale, 150 mL dark glass bottle, non-food glass cup, funnel, 8 droppers.",
   "",
   "Ingredients (~120 mL):",
-  "- Sweet base: tonka bean 4 g, vanilla 3 g, almond 1 g",
+  "- Sweet base: tonka bean 3.5 g, vanilla 3 g, almond 1 g",
   "- Coffee & cacao middle: cacao 2 g, coffee 1 g",
-  "- Bright floral heart: jasmine sambac 3.5 g, tuberose 1.5 g",
+  "- Bright floral heart: jasmine sambac 3.5 g, tuberose 2 g",
   "- Alcohol: unscented 95% perfumer's alcohol (not rubbing) 84 g",
   "",
   "Steps:",
   "1. Ventilate away from flames; wash undiluted oil off skin with soap. Zero the dry bottle.",
-  "2. Add oils in order above (1 dropper each), zeroing after each. Cap and swirl gently 20 sec.",
-  "3. Weigh 84 g alcohol in cup, funnel in, cap tight, swirl 30 sec (no shaking). Label & date.",
+  "2. Add oils in order above (1 dropper each), zeroing after each. Cap; swirl gently 20 sec.",
+  "3. Zero cup, weigh 84 g alcohol, funnel in, cap tight, swirl 30 sec (no shaking). Label & date.",
   "4. Macerate (cure) in a cool, dark spot 3 weeks (min 2), swirling weekly.",
-  "5. Patch-test 1 drop of cured perfume on inner forearm 24-48 hours; wash and stop if irritated. Avoid eyes, broken skin, kids, pets.",
+  "5. Using 8th dropper, patch-test 1 drop on inner forearm 24-48 hours; wash & stop if irritated. Avoid eyes, broken skin, kids, pets.",
 ].join("\n");
 
 function validateRecipe(text: string): void {
@@ -42,7 +42,7 @@ function validateRecipe(text: string): void {
       throw new Error(`Missing required note: ${note}`);
     }
   }
-  const weights = [4, 3, 1, 2, 1, 3.5, 1.5, 84];
+  const weights = [3.5, 3, 1, 2, 1, 3.5, 2, 84];
   const totalGrams = weights.reduce((acc, g) => acc + g, 0);
   if (totalGrams !== 100) {
     throw new Error(`Unexpected total batch weight: ${totalGrams} g`);
